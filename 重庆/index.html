@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>重庆旅游</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        a {
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            background-color: #e63946;
+            color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        .nav-links li {
+            margin: 0 15px;
+        }
+        .nav-links li a {
+            color: white;
+            font-weight: 500;
+            position: relative;
+        }
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #fff;
+            transition: width 0.3s;
+        }
+        .nav-links li a:hover::after {
+            width: 100%;
+        }
+        .search-form {
+            display: flex;
+            align-items: center;
+        }
+        .search-form input {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-right: 10px;
+            width: 200px;
+            transition: width 0.3s;
+        }
+        .search-form input:focus {
+            width: 250px;
+        }
+        .search-form button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        .banner {
+            width: 100%;
+            height: 500px;
+            position: relative;
+            overflow: hidden;
+        }
+        .banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4); /* 半透明黑色遮罩 */
+            z-index: 1;
+        }
+        .banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: fadeIn 1s ease-in-out;
+        }
+        .banner-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            z-index: 2; /* 确保文字在遮罩上方 */
+            width: 100%;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        .banner-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: slideUp 1s ease-out forwards;
+            opacity: 0;
+            transform: translate(-50%, -50%) translateY(20px);
+        }
+        .banner-text p {
+            font-size: 1.3rem;
+            animation: slideUp 1s ease-out 0.3s forwards;
+            opacity: 0;
+            transform: translate(-50%, -50%) translateY(20px);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0.5; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            to { 
+                opacity: 1;
+                transform: translate(-50%, -50%) translateY(0);
+            }
+        }
+        .travel-guide, .must-visit {
+            padding: 60px 0;
+            background-color: white;
+        }
+        .section-title {
+            text-align: center;
+            color: #e63946;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #e63946;
+        }
+        .guide-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+            border-top: 5px solid #ccc;
+            border-bottom: 5px solid #ccc;
+        }
+        .guide-image {
+            flex: 1 1 45%;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width:600px;
+            height:375px;
+        }
+        .guide-text {
+            flex: 1 1 45%;
+            text-align: left;
+        }
+        .guide-text p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #555;
+        }
+        .scenic-spots {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .spot {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .spot:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+        .spot img {
+            height: 200px;
+            object-fit: cover;
+        }
+        .spot h3 {
+            color: #333;
+            font-size: 1.3rem;
+            padding: 15px;
+            margin-bottom: 10px;
+            background-color: #f8f8f8;
+        }
+        .spot p {
+            color: #666;
+            padding: 0 15px 15px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .footer-links {
+            display: flex;
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        .footer-links li {
+            margin: 0 15px;
+        }
+        .footer-links li a {
+            color: #aaa;
+            transition: color 0.3s;
+        }
+        .footer-links li a:hover {
+            color: white;
+        }
+        .copyright {
+            font-size: 0.9rem;
+            color: #888;
+        }
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 1.5rem;
+            }
+            .nav-links {
+                display: none;
+            }
+            .search-form input {
+                width: 150px;
+            }
+            .search-form input:focus {
+                width: 200px;
+            }
+            .banner {
+                height: 350px;
+            }
+            .banner-text h1 {
+                font-size: 2rem;
+            }
+            .banner-text p {
+                font-size: 1rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .guide-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .guide-image, .guide-text {
+                flex: 1 1 100%;
+            }
+            .scenic-spots {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">重庆</div>
+                <ul class="nav-links">
+                    <li>首页</li>
+                    <li>城市介绍</li>
+                    <li>旅游攻略</li>
+                    <li>美食特色</li>
+                    <li>非遗文化</li>
+                    <li>登录/注册</li>
+                </ul>
+                <div class="search-form">
+                    <input type="text" placeholder="搜索景点/美食...">
+                    <button type="submit"><i>搜索</i></button>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <section class="banner">
+        <img src="tupian/重庆.jpg" alt="重庆城市风光">
+        <div class="banner-text">
+            <h1>雾都重庆</h1>
+            <p>一座来了就不想走的城市</p>
+        </div>
+    </section>
+    <section class="travel-guide container">
+        <h2 class="section-title">旅游攻略</h2>
+        <div class="guide-content">
+            <div class="guide-image">
+                <img src="tupian/观音桥.jpg" alt="重庆旅游攻略" >
+            </div>
+            <div class="guide-text">
+                <li>购物商圈：解放碑、三峡广场、观音桥步行街、杨家坪步行街、南坪步行街</li>
+                <li>观光休闲：朝天门广场、南滨路、洪崖洞、一棵树、洋人街、山城步道、中央半岛温泉、海兰云天温泉、白市驿天赐温泉、北温泉、南温泉</li>
+                <li>历史古迹：重庆人民大礼堂、湖广会馆、磁器口古镇、通远门、巴曼子墓、龙骨坡200万年人类遗址</li>
+                <li>红色旅游：红岩村、白公馆、渣滓洞、曾家岩50号、重庆黄山抗战遗址博物馆、桂园、史迪威将军博物馆</li>
+                <li>文化艺术：三峡博物馆、重庆市规划展览馆、坦克库艺术中心、重庆美术馆、画家村、国画院</li>
+                <li>寺庙道观：罗汉寺、华岩寺、老君洞道观、涂山寺</li>
+                <li>名人旧居：梁实秋雅舍、老舍故居、徐悲鸿旧居、三毛南山故居、施光南南山故居</li>
+                <li>自然风光：金刀峡、缙云山、南山植物园、歌乐山森林公园、铁山坪森林公园、鹅岭公园、广阳岛、重庆鳄鱼中心、佛影峡漂流</li>
+            </div>
+        </div>
+    </section>
+    <section class="must-visit container">
+        <h2 class="section-title">必玩景点</h2>
+        <div class="scenic-spots">
+            <div class="spot">
+                <img src="tupian/解放碑.jpg" width="600" height="300" alt="解放碑">
+                <h3>解放碑</h3>
+                <p>重庆解放碑，抗战精神地标与摩登商圈的时空交响！矗立渝中腹地，碑体镌刻区县记忆，四周霓虹与火锅香交织。既是山城的“城市心脏”，亦是购物狂潮与历史回响碰撞的十字路口。</p>
+            </div>
+            <div class="spot">
+                <img src="tupian/洪崖洞.jpg" width="650" height="325" alt="洪崖洞">
+                <h3>洪崖洞</h3>
+                <p>重庆洪崖洞，依山而建的吊脚楼群夜晚灯火璀璨，被誉为现实版《千与千寻》。洪崖洞集巴渝民俗、美食、商业于一体，十一层楼高高低低，每层皆有不同的观景体验。</p>
+            </div>
+            <div class="spot">
+                <img src="tupian/磁器口.jpg" width="650" height="325" alt="磁器口古镇">
+                <h3>磁器口古镇</h3>
+                <p>重庆磁器口，青石板路串起千年码头烟火——吊脚楼陈麻花香飘四溢，老茶馆里川剧锣鼓混着毛血旺的麻辣升腾，是活着的巴渝博物馆，更是舌尖上的“慢时光”古镇切片。</p>
+            </div>
+            <div class="spot">
+                <img src="tupian/武隆.jpg" width="650" height="325" alt="武隆天生三桥">
+                <h3>武隆天生三桥</h3>
+                <p>亿年鬼斧神工刻出的喀斯特史诗！三座巨桥横跨天际，崖壁飞瀑如链垂落，《满城尽带黄金甲》《变形金刚4》曾在此取景。是地球褶皱里最壮阔的“自然桥博物馆”。</p>
+            </div>
+            <div class="spot">
+                <img src="tupian/仙女山.jpg" width="650" height="325" alt="仙女山国家森林公园">
+                <h3>仙女山国家森林公园</h3>
+                <p>重庆仙女山国家森林公园，南国雪原与高山草原共舞的四季幻曲——冬滑雪，夏避暑，林海草甸策马如北欧牧歌，是离都市最近的“自然空调”与童话牧歌。</p>
+            </div>
+            <div class="spot">
+                <img src="tupian/索道.jpg" width="650" height="325" alt="长江索道">
+                <h3>长江索道</h3>
+                <p>长江索道连通重庆渝中区和重庆南岸区，景区由渝中城史文化区、长江空中观光区、南岸影视文化区三部分组成，面积9.8平方千米。长江索道</p>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">重庆旅游</div>
+                <ul class="footer-links">
+                    <li>首页</li>
+                    <li>城市介绍</li>
+                    <li>旅游攻略</li>
+                    <li>美食特色</li>
+                    <li>非遗文化</li>
+                </ul>
+                <p class="copyright">雾都重庆·魔幻山城 版权所有 &copy;2025</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
